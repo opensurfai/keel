@@ -1,0 +1,22 @@
+{
+  "name": "capntinybase",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "capnweb": "^0.4.0",
+    "tinybase": "^7.3.1",
+    "tinybase-zod": "^0.4.1",
+    "zod": "^4.3.5"
+  },
+  "scripts": {
+    "check": "bunx tsc --noEmit",
+    "start": "bun run src/example/index.ts"
+  }
+}

@@ -12,5 +12,7 @@ const schema = {
 export type CounterStore = TypedStore<typeof schema, MergeableStore>;
 
 export function createCounterStore(): CounterStore {
-  return createTypedStore(createMergeableStore(), schema);
+  const store = createTypedStore(createMergeableStore(), schema);
+  store.setValue("counter", 0);
+  return store;
 }

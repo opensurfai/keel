@@ -12,5 +12,7 @@ const schema = {
 export type PageStore = TypedStore<typeof schema, MergeableStore>;
 
 export function createPageStore(): PageStore {
-  return createTypedStore(createMergeableStore(), schema);
+  const store = createTypedStore(createMergeableStore(), schema);
+  store.setValue("title", "(untitled)");
+  return store;
 }

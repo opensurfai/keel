@@ -2,17 +2,13 @@ import {
   BaseClient,
   createAndConnect,
   type SynchronizerOptions,
-} from "../../client";
+} from "@opensurf/keel";
 import { CounterApi } from "./api";
 import { createCounterStore, type CounterStore } from "./store";
 
 const actorType = "counter";
 
 export class CounterClient extends BaseClient<CounterApi, CounterStore> {
-  private constructor(args: any) {
-    super(args);
-  }
-
   static async get(instanceId: string, options: SynchronizerOptions) {
     const store = createCounterStore();
     const connected = await createAndConnect({
@@ -30,5 +26,13 @@ export class CounterClient extends BaseClient<CounterApi, CounterStore> {
       server: connected.server,
       api: connected.api,
     });
+  }
+
+  increment() {
+    return this.api.increment();
+  }
+
+  get counter() {
+    return this.store.getValue("counter");
   }
 }

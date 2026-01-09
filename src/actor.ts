@@ -29,6 +29,11 @@ export abstract class BaseActor<Api extends BaseApi, Store extends ActorStore> {
     this.server = args.server;
     this.synchronizer = args.synchronizer;
   }
+
+  async sync() {
+    await this.synchronizer.save();
+    await this.synchronizer.load();
+  }
 }
 
 export async function createAndRegister<

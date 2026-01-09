@@ -57,6 +57,11 @@ export abstract class BaseClient<
     this.api = args.api;
     this.server = args.server;
   }
+
+  async sync() {
+    await this.synchronizer.save();
+    await this.synchronizer.load();
+  }
 }
 
 export async function createAndConnect<Store extends ActorStore>(args: {

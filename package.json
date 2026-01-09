@@ -1,6 +1,9 @@
 {
-  "name": "capntinybase",
-  "module": "index.ts",
+  "name": "@opensurf/keel",
+  "module": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "type": "module",
   "private": true,
   "devDependencies": {
@@ -12,11 +15,11 @@
   "dependencies": {
     "capnweb": "^0.4.0",
     "tinybase": "^7.3.1",
-    "tinybase-zod": "^0.4.1",
+    "tinybase-zod": "^0.5.0",
     "zod": "^4.3.5"
   },
   "scripts": {
     "check": "bunx tsc --noEmit",
-    "start": "bun run src/example/index.ts"
+    "start": "bun run example/index.ts"
   }
 }
